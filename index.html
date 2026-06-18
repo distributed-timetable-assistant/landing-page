@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiTA | Educational Marketplace Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #92400e, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .step-active {
+            border-left: 4px solid #d97706;
+            background: #fffbeb;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Warm Professional (Sand, Amber, Slate) -->
+    <!-- Application Structure Plan: 
+        1. Narrative Hero: Establish the "Paradigm Shift".
+        2. Market Analysis: Interactive charts showing the 2026 landscape (Global/Australia).
+        3. Solver Marketplace: Visualizing the "Arbitrage" and student-participation logic (Mining analogy).
+        4. Optimization Engine: Explaining the Multi-step & Human-in-the-loop features.
+        5. Privacy/Anonymization: Diagrammatic flow of data security.
+        6. Strategic Roadmap: Interactive timeline from Iran (Incubation) to Australia (Global).
+        7. Revenue & Scenarios: Interactive financial modeling.
+        This structure emphasizes the transition from a localized sandbox to a global infrastructure layer.
+    -->
+    <!-- Visualization & Content Choices:
+        - Market Projections -> Bar/Line Charts (Chart.js) -> Showing 2026 growth.
+        - Solver Logic -> Interactive Cards -> Explaining human vs algorithmic strengths.
+        - Roadmap -> Stepper Component -> Chronological progress.
+        - Revenue Model -> Grid with hover effects -> Detailed breakdown of streams.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-amber-600 rounded-lg flex items-center justify-center text-white font-bold">D</div>
+                    <span class="text-xl font-bold tracking-tight">DiTA</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                    <a href="#vision" class="hover:text-amber-600 transition">Vision</a>
+                    <a href="#market" class="hover:text-amber-600 transition">Market</a>
+                    <a href="#engine" class="hover:text-amber-600 transition">The Engine</a>
+                    <a href="#roadmap" class="hover:text-amber-600 transition">Roadmap</a>
+                    <a href="#revenue" class="hover:text-amber-600 transition">Revenue</a>
+                </div>
+                <button class="bg-amber-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-amber-700 transition">Get Strategy</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="vision" class="pt-32 pb-20 px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-amber-600 font-semibold tracking-widest uppercase text-sm mb-4">Infrastructure for Educational Coordination</h2>
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+                The Scheduling <span class="gradient-text">Paradigm Shift</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                DiTA isn't just a solver; it's a double-sided marketplace. We transform scheduling from a localized administrative headache into a global asset-sharing ecosystem.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full text-sm border border-gray-200">
+                    <span class="text-amber-600">●</span> Distributed Optimization
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full text-sm border border-gray-200">
+                    <span class="text-amber-600">●</span> Resource Marketplace
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-full text-sm border border-gray-200">
+                    <span class="text-amber-600">●</span> Global Arbitrage
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Dynamics -->
+    <section id="market" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16 text-center">
+                <h3 class="text-3xl font-bold mb-4">2026 Global & Regional Market Outlook</h3>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    The EdTech sector is moving toward interoperable cloud platforms. We target Australia as our global bridge while utilizing Iran as an engineering incubator.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-sm">
+                    <h4 class="text-lg font-bold mb-6 text-gray-800">Projected Market Size (2026)</h4>
+                    <div class="chart-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <p class="text-xs text-amber-800 uppercase font-bold">Global EdTech</p>
+                            <p class="text-2xl font-bold">$234B+</p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                            <p class="text-xs text-amber-800 uppercase font-bold">Australia EdTech</p>
+                            <p class="text-2xl font-bold">$4.2B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-xl">
+                        <h4 class="font-bold text-amber-800 mb-2">The Australian Opportunity</h4>
+                        <p class="text-gray-600 text-sm">
+                            Australia's 40% hybrid education mandate drives massive demand for flexible resource scheduling. It serves as the ideal anchor for global scaling.
+                        </p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <h4 class="font-bold text-amber-800 mb-2">The Iranian Sandbox</h4>
+                        <p class="text-gray-600 text-sm">
+                            High-density STEM talent pool allows us to stress-test multi-agent transactional logic and "human-in-the-loop" coordination at minimal operational cost.
+                        </p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <h4 class="font-bold text-amber-800 mb-2">Network Arbitrage</h4>
+                        <p class="text-gray-600 text-sm">
+                            Leveraging high-skilled Iranian solvers to provide ultra-competitive optimization for global markets via compliant, restricted payment gateways.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solver Marketplace Engine -->
+    <section id="engine" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h3 class="text-4xl font-bold mb-4">The Solver Marketplace</h3>
+                    <p class="text-gray-600">
+                        Bridging the gap between academic research (PATAT) and commercial utility. We turn competitors into assets.
+                    </p>
+                </div>
+                <div class="flex gap-4">
+                    <button onclick="toggleSolverView('algo')" id="btn-algo" class="px-6 py-2 rounded-full bg-amber-600 text-white font-medium shadow-lg transition">Algorithm Focus</button>
+                    <button onclick="toggleSolverView('human')" id="btn-human" class="px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition">Human Context</button>
+                </div>
+            </div>
+
+            <div id="solver-content" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Content injected via JS -->
+            </div>
+            
+            <div class="mt-16 p-8 bg-stone-900 rounded-3xl text-white overflow-hidden relative">
+                <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h4 class="text-2xl font-bold mb-4">The "Mining" Analogy</h4>
+                        <p class="text-stone-400 mb-6 leading-relaxed">
+                            Much like early Bitcoin miners used local CPU power to secure the network, DiTA enables computer science students and programmers to allocate their local heuristic models to solve real-world school schedules for instant rewards.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-500">1</div>
+                                <p class="text-sm">Academy publishes an anonymized constraint matrix.</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-500">2</div>
+                                <p class="text-sm">Global solvers compete for the highest Utility Score (U).</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-500">3</div>
+                                <p class="text-sm">Winner receives immediate payment; Academy unlocks the schedule.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-stone-800 p-6 rounded-xl border border-stone-700 font-mono text-xs overflow-auto no-scrollbar">
+                        <p class="text-amber-500 mb-2">// Marketplace Utility Function</p>
+                        <p class="text-stone-300">U(Si) = α · Φ(Si, Ch) + β · Ψ(Si, Cs) - γ · P(Si) - δ · T(Si)</p>
+                        <hr class="my-4 border-stone-700">
+                        <p class="text-stone-500 italic">Where:</p>
+                        <p class="text-stone-300">Φ: Hard Constraint Compliance (Binary)</p>
+                        <p class="text-stone-300">Ψ: Soft Constraint Satisfaction (0-1)</p>
+                        <p class="text-stone-300">P: Transaction Price</p>
+                        <p class="text-stone-300">T: Turnaround Time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Roadmap -->
+    <section id="roadmap" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h3 class="text-3xl font-bold mb-12 text-center">Dual-Territory Playbook (6-Year Growth)</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-gray-200 rounded-3xl overflow-hidden bg-white shadow-xl">
+                <div id="step-1" class="p-8 border-r border-gray-100 cursor-pointer step-active transition" onclick="showStep(1)">
+                    <p class="text-amber-600 font-bold mb-2">YEAR 1-2</p>
+                    <h5 class="font-bold text-xl mb-4">Incubation Sandbox</h5>
+                    <p class="text-sm text-gray-500">Launch free basic SaaS tools for academies to drive onboarding and capture operational data for model training.</p>
+                </div>
+                <div id="step-2" class="p-8 border-r border-gray-100 cursor-pointer transition hover:bg-stone-50" onclick="showStep(2)">
+                    <p class="text-gray-400 font-bold mb-2">YEAR 3-4</p>
+                    <h5 class="font-bold text-xl mb-4">Global Pivot</h5>
+                    <p class="text-sm text-gray-500">Relocate HQ to Australia. Launch solver marketplace and incentivize liquidity via global developer network.</p>
+                </div>
+                <div id="step-3" class="p-8 cursor-pointer transition hover:bg-stone-50" onclick="showStep(3)">
+                    <p class="text-gray-400 font-bold mb-2">YEAR 5-6</p>
+                    <h5 class="font-bold text-xl mb-4">Institutional Sync</h5>
+                    <p class="text-sm text-gray-500">Onboard public school networks and universities via enterprise APIs. Enable asset-sharing between institutes.</p>
+                </div>
+            </div>
+
+            <div id="roadmap-detail" class="mt-8 p-10 bg-white rounded-3xl border border-gray-200 shadow-sm animate-fade-in">
+                <!-- Injected content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Model & Projections -->
+    <section id="revenue" class="py-24 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold mb-4">Revenue Architecture</h3>
+                <p class="text-gray-600">A multi-layered monetization model designed for capital efficiency.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-20">
+                <div class="p-6 border border-gray-100 rounded-2xl hover:border-amber-200 transition bg-stone-50/50">
+                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-4">
+                        %
+                    </div>
+                    <h5 class="font-bold mb-2">Marketplace Commissions</h5>
+                    <p class="text-xs text-gray-500">10-15% on solver transactions and anonymization services.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:border-amber-200 transition bg-stone-50/50">
+                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-4">
+                        ✓
+                    </div>
+                    <h5 class="font-bold mb-2">Identity Verification</h5>
+                    <p class="text-xs text-gray-500">Subscription fees for "Blue Badge" school & tutor verification.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:border-amber-200 transition bg-stone-50/50">
+                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-4">
+                        $
+                    </div>
+                    <h5 class="font-bold mb-2">Enrollment Fees</h5>
+                    <p class="text-xs text-gray-500">Commissions on tuition payments processed via DiTA Discovery.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl hover:border-amber-200 transition bg-stone-50/50">
+                    <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 mb-4">
+                        🏢
+                    </div>
+                    <h5 class="font-bold mb-2">Enterprise Licensing</h5>
+                    <p class="text-xs text-gray-500">White-label instances for large university networks.</p>
+                </div>
+            </div>
+
+            <div class="bg-stone-50 rounded-3xl p-8 md:p-12 border border-gray-200">
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/3">
+                        <h4 class="text-2xl font-bold mb-6">Growth Scenarios (2031)</h4>
+                        <div class="space-y-4">
+                            <button onclick="updateScenario('con')" id="btn-con" class="w-full p-4 rounded-xl text-left border border-gray-200 bg-white hover:bg-amber-50 transition flex justify-between items-center group">
+                                <div>
+                                    <p class="font-bold">Conservative</p>
+                                    <p class="text-xs text-gray-500">0.5% Australia / 0.05% Global</p>
+                                </div>
+                                <span class="opacity-0 group-hover:opacity-100 text-amber-600">→</span>
+                            </button>
+                            <button onclick="updateScenario('base')" id="btn-base" class="w-full p-4 rounded-xl text-left border-2 border-amber-500 bg-amber-50 transition flex justify-between items-center">
+                                <div>
+                                    <p class="font-bold">Baseline</p>
+                                    <p class="text-xs text-gray-500">2.5% Australia / 0.25% Global</p>
+                                </div>
+                                <span class="text-amber-600">★</span>
+                            </button>
+                            <button onclick="updateScenario('opt')" id="btn-opt" class="w-full p-4 rounded-xl text-left border border-gray-200 bg-white hover:bg-amber-50 transition flex justify-between items-center group">
+                                <div>
+                                    <p class="font-bold">Optimistic</p>
+                                    <p class="text-xs text-gray-500">7.0% Australia / 0.80% Global</p>
+                                </div>
+                                <span class="opacity-0 group-hover:opacity-100 text-amber-600">→</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <div class="chart-container">
+                            <canvas id="scenarioChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-amber-600 rounded-lg flex items-center justify-center text-white font-bold">D</div>
+                <span class="text-xl font-bold tracking-tight">DiTA Strategy</span>
+            </div>
+            <p class="text-stone-500 text-sm">
+                &copy; 2026 Distributed Timetable Assistant. All Strategic Rights Reserved.
+            </p>
+            <div class="flex gap-6 text-stone-400">
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Compliance</a>
+                <a href="#" class="hover:text-white transition">API Docs</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for charts
+        let marketChartInstance;
+        let scenarioChartInstance;
+
+        const solverViews = {
+            algo: [
+                { title: 'Algorithmic Efficiency', body: 'Independent developers deploy heuristic models directly via API. No sales force needed—pure performance gets paid.', icon: '⚡' },
+                { title: 'Multi-Step Optimization', body: 'Buy an inexpensive draft schedule today; upgrade to a high-utility version as terms approach and variables stabilize.', icon: '🪜' },
+                { title: 'Real-Time Telemetry', body: 'Solvers receive WebSocket alerts when instructor resources shift, allowing for dynamic "patching" of schedules.', icon: '📡' }
+            ],
+            human: [
+                { title: 'The Coordination Layer', body: 'Human solvers use AI assistants to handle mathematical verification while they focus on social deadlocks.', icon: '🤝' },
+                { title: 'Negotiation Assets', body: 'Humans can solve bottlenecks (e.g. elite professor availability) through phone calls and relationship management.', icon: '📞' },
+                { title: 'Exception Handling', body: 'When pure code fails due to "unlisted" facility needs or social deadlocks, the human solver finds the overflow space.', icon: '🌍' }
+            ]
+        };
+
+        const roadmapData = {
+            1: {
+                title: "Year 1-2: Data & Trust Liquidity",
+                content: "Focus on zero-cost SaaS onboarding for Iranian academies. Objectives: High user registration, real-world constraint data capture, and stress-testing the 'Local Privacy Gateway' for anonymized scheduling.",
+                stats: ["Free Entry", "100+ Pilot Academies", "Heuristic Benchmarking"]
+            },
+            2: {
+                title: "Year 3-4: Global Deployment & Monetization",
+                content: "Establishing HQ in Australia. Integration with Australian vocational training centers. The solver marketplace opens; transaction fees begin flowing to global optimization specialists.",
+                stats: ["Australia HQ", "Marketplace Live", "Commission Model Start"]
+            },
+            3: {
+                title: "Year 5-6: Ecosystem Synchronization",
+                content: "Full scale adoption. Large universities integrate via Enterprise APIs. Shared resource marketplace allows schools to rent out excess lab/sports space to other institutions.",
+                stats: ["University Integration", "Asset Sharing", "Global Scale"]
+            }
+        };
+
+        function toggleSolverView(view) {
+            const container = document.getElementById('solver-content');
+            container.innerHTML = '';
+            
+            solverViews[view].forEach(item => {
+                container.innerHTML += `
+                    <div class="glass-card p-8 rounded-2xl animate-fade-in">
+                        <div class="text-3xl mb-4">${item.icon}</div>
+                        <h5 class="text-xl font-bold mb-3">${item.title}</h5>
+                        <p class="text-gray-600 text-sm leading-relaxed">${item.body}</p>
+                    </div>
+                `;
+            });
+
+            // Toggle button states
+            document.getElementById('btn-algo').className = view === 'algo' ? 'px-6 py-2 rounded-full bg-amber-600 text-white font-medium shadow-lg transition' : 'px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition';
+            document.getElementById('btn-human').className = view === 'human' ? 'px-6 py-2 rounded-full bg-amber-600 text-white font-medium shadow-lg transition' : 'px-6 py-2 rounded-full bg-white border border-gray-200 text-gray-600 font-medium hover:bg-gray-50 transition';
+        }
+
+        function showStep(step) {
+            const detail = document.getElementById('roadmap-detail');
+            const data = roadmapData[step];
+            
+            detail.innerHTML = `
+                <div class="animate-fade-in">
+                    <h4 class="text-2xl font-bold mb-4 text-amber-800">${data.title}</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">${data.content}</p>
+                    <div class="flex flex-wrap gap-4">
+                        ${data.stats.map(s => `<span class="px-4 py-2 bg-stone-100 rounded-lg text-sm font-bold text-stone-700">✓ ${s}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Style active step
+            for(let i=1; i<=3; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if(i === step) {
+                    el.className = "p-8 border-r border-gray-100 cursor-pointer step-active transition";
+                    el.querySelector('p').className = "text-amber-600 font-bold mb-2";
+                } else {
+                    el.className = "p-8 border-r border-gray-100 cursor-pointer transition hover:bg-stone-50";
+                    el.querySelector('p').className = "text-gray-400 font-bold mb-2";
+                }
+            }
+        }
+
+        function initCharts() {
+            // Market Chart
+            const mCtx = document.getElementById('marketChart').getContext('2d');
+            marketChartInstance = new Chart(mCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Global EdTech', 'Australian Segment'],
+                    datasets: [{
+                        label: 'Market Size ($B USD)',
+                        data: [234, 4.2],
+                        backgroundColor: ['#92400e', '#d97706'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f3f4f6' } } }
+                }
+            });
+
+            // Scenario Chart
+            const sCtx = document.getElementById('scenarioChart').getContext('2d');
+            scenarioChartInstance = new Chart(sCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Yr 1', 'Yr 2', 'Yr 3', 'Yr 4', 'Yr 5', 'Yr 6'],
+                    datasets: [{
+                        label: 'Ecosystem Volume ($K)',
+                        data: [10, 80, 350, 1800, 5200, 15000],
+                        borderColor: '#d97706',
+                        backgroundColor: 'rgba(217, 119, 6, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { grid: { color: '#e5e7eb' } } }
+                }
+            });
+        }
+
+        const scenarios = {
+            con: { data: [5, 40, 120, 600, 1500, 4000], color: '#94a3b8', label: 'Conservative Projection' },
+            base: { data: [10, 80, 350, 1800, 5200, 15000], color: '#d97706', label: 'Baseline Projection' },
+            opt: { data: [15, 120, 600, 3200, 9000, 25000], color: '#b45309', label: 'Optimistic Projection' }
+        };
+
+        function updateScenario(type) {
+            const s = scenarios[type];
+            scenarioChartInstance.data.datasets[0].data = s.data;
+            scenarioChartInstance.data.datasets[0].borderColor = s.color;
+            scenarioChartInstance.data.datasets[0].label = s.label;
+            scenarioChartInstance.update();
+
+            ['con', 'base', 'opt'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if(t === type) {
+                    btn.className = "w-full p-4 rounded-xl text-left border-2 border-amber-500 bg-amber-50 transition flex justify-between items-center";
+                    btn.querySelector('span').innerHTML = '★';
+                    btn.querySelector('span').className = 'text-amber-600';
+                } else {
+                    btn.className = "w-full p-4 rounded-xl text-left border border-gray-200 bg-white hover:bg-amber-50 transition flex justify-between items-center group";
+                    btn.querySelector('span').innerHTML = '→';
+                    btn.querySelector('span').className = 'opacity-0 group-hover:opacity-100 text-amber-600';
+                }
+            });
+        }
+
+        // Initialize state
+        window.onload = () => {
+            toggleSolverView('algo');
+            showStep(1);
+            initCharts();
+        };
+
+        // Custom animation class
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fade-in {
+                animation: fadeIn 0.5s ease forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
